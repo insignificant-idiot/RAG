@@ -1,0 +1,14 @@
+fastapi
+python-multipart
+aiosqlite
+pypdf
+docx2txt
+python-decouple
+langchain
+langchain-text-splitters
+langchain-google-genai
+langchain-huggingface
+langgraph-checkpoint-sqlite
+langchain-chroma
+chromadb
+sentence-transformers

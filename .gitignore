@@ -1,0 +1,22 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+
+*.env
+*.db
+*.db-shm
+*.db-wal
+*.bat
+kb/
+services/models/
+services/ai_service/models/
+services/temp_uploads/
+services/chroma_db/

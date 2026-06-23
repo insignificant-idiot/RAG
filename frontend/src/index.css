@@ -1,0 +1,243 @@
+/* index.css */
+/* --------------------------------------------------
+   Fonts
+-------------------------------------------------- */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+
+/* --------------------------------------------------
+   Dark Theme (default – no light variant)
+-------------------------------------------------- */
+:root {
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-background: #0f1117;
+  --color-surface: #161922;
+  --color-surface-muted: #1b202b;
+  --color-surface-elevated: #232936;
+
+  --color-foreground: #f5f7fa;
+  --color-foreground-muted: #9ca3af;
+
+  --color-border: #f5f7fa;
+
+  --color-primary: #ffffff;
+  --color-primary-foreground: #000000;
+
+  --color-success: #15803d;
+  --color-warning: #ca8a04;
+  --color-danger: #ba1a1a;
+}
+
+/* --------------------------------------------------
+   Base
+-------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --------------------------------------------------
+   Selection
+-------------------------------------------------- */
+::selection {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* --------------------------------------------------
+   Sharp Monolith Style
+-------------------------------------------------- */
+* {
+  border-radius: 0 !important;
+}
+
+.monolith-border {
+  border: 1px solid var(--color-border);
+}
+
+.monolith-border-t {
+  border-top: 1px solid var(--color-border);
+}
+
+.monolith-border-b {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.monolith-border-l {
+  border-left: 1px solid var(--color-border);
+}
+
+.monolith-border-r {
+  border-right: 1px solid var(--color-border);
+}
+
+/* --------------------------------------------------
+   Scrollbars
+-------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-surface-muted);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-foreground);
+}
+
+/* --------------------------------------------------
+   Typography Helpers
+-------------------------------------------------- */
+.mono-title {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-size: 0.75rem;
+}
+
+/* --------------------------------------------------
+   Buttons
+-------------------------------------------------- */
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+  border: 1px solid var(--color-primary);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: all 150ms ease;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.btn-secondary:hover {
+  background: var(--color-surface-muted);
+}
+
+/* --------------------------------------------------
+   Inputs
+-------------------------------------------------- */
+.monolith-input {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-foreground);
+  outline: none;
+}
+
+.monolith-input:focus {
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+/* --------------------------------------------------
+   Cards
+-------------------------------------------------- */
+.monolith-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.monolith-panel {
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+}
+
+/* --------------------------------------------------
+   Status Badges
+-------------------------------------------------- */
+.status-tag {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 0.125rem 0.5rem;
+  border: 1px solid var(--color-border);
+}
+
+.status-open {
+  background: transparent;
+}
+
+.status-progress {
+  background: var(--color-surface-muted);
+}
+
+.status-resolved {
+  background: var(--color-primary);
+  color: var(--color-primary-foreground);
+}
+
+/* --------------------------------------------------
+   Animations
+-------------------------------------------------- */
+.fade-in {
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* add-ons */
+input:focus,
+textarea:focus,
+select:focus {
+  box-shadow: inset 0 0 0 1px var(--color-border);
+}
+
+select {
+  appearance: none;
+}
+
+.monolith-select {
+  background-image:
+    linear-gradient(45deg,
+      transparent 50%,
+      currentColor 50%),
+    linear-gradient(135deg,
+      currentColor 50%,
+      transparent 50%);
+  background-position:
+    calc(100% - 18px) calc(50% - 2px),
+    calc(100% - 12px) calc(50% - 2px);
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
+}
